@@ -10,6 +10,8 @@ import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
 import net.dv8tion.jda.api.entities.Activity;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
+import net.dv8tion.jda.api.interactions.commands.OptionType;
+import net.dv8tion.jda.api.interactions.commands.build.Commands;
 import net.dv8tion.jda.api.requests.GatewayIntent;
 
 public class Main extends ListenerAdapter {
@@ -54,7 +56,15 @@ public class Main extends ListenerAdapter {
 	            jda.upsertCommand(cmd.getName(),cmd.getDescription()).queue();
 	        }
 	        
-	        
+	        jda.upsertCommand(
+        		Commands.slash("items", "貸出中の備品を表示")
+            	.addOption(
+					OptionType.STRING,
+					"name",
+					"検索する備品名",
+					true
+            	)
+		    ).queue();
 	        
 	        
 	        Utility.dailyReset(CIRCLE_INFO); //毎時、時間を参照

@@ -15,6 +15,7 @@ public class SlashCommand extends ListenerAdapter {
 
     private static final BotInfo BOT_INFO = new BotInfo();
 	private static final CircleInfo CIRCLE_INFO=new CircleInfo();
+	private static final String BASE_API_URL = "ここにURLを入力(環境変数にする)";
 
     	@Override
 	 	public void onSlashCommandInteraction(SlashCommandInteractionEvent event) {
@@ -47,6 +48,12 @@ public class SlashCommand extends ListenerAdapter {
                     	event.reply("送信完了。").setEphemeral(true).queue();
                 	} else event.reply("実行権限を持っていません。").setEphemeral(true).queue();
                 }
+				//itemsコマンド
+				case"items"->{
+					String itemName = event.getOption("name").getAsString();
+					String url = BASE_API_URL + "/items?name=" + itemName;
+					event.replyEmbeds(new Utility().jsonToEmbed(url).build()).setEphemeral(true).queue();
+				}
                 
 	            default -> event.reply("不明なコマンドです。\n").setEphemeral(true).queue();
 	        }

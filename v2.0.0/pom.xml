@@ -36,6 +36,12 @@
       <version>5.0.0-beta.20</version>
     </dependency>
 
+    <dependency>
+       <groupId>com.fasterxml.jackson.core</groupId>
+       <artifactId>jackson-databind</artifactId>
+       <version>2.20.1</version>
+    </dependency> 
+
     <!-- ログ用（SLF4J） -->
     <dependency>
       <groupId>org.slf4j</groupId>
